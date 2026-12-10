@@ -1,0 +1,1003 @@
+
+/* =====================================
+   PENGATURAN UMUM
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #17233c;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* =====================================
+   NAVBAR HOTEL
+===================================== */
+
+/* NAVBAR */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(4, 19, 46, 0.95);
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    background: #ffc02e;
+    color: #061d3d;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo-name {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-name span {
+    color: #ffc02e;
+}
+
+.logo-name small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #dce7f5;
+    margin-top: 3px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 0;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: #ffc02e;
+    border-bottom: 2px solid #ffc02e;
+}
+
+/* SLIDESHOW HERO */
+.hero-slider {
+    height: 560px;
+    position: relative;
+    overflow: hidden;
+    background: #061d3d;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(3, 23, 51, 0.96) 0%,
+        rgba(3, 23, 51, 0.75) 40%,
+        rgba(3, 23, 51, 0.08) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding: 100px 8% 30px;
+    color: white;
+}
+
+.welcome {
+    color: #ffc02e;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    line-height: 1.7;
+    margin-bottom: 23px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffc02e;
+    color: #061d3d;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #e9a900;
+}
+
+/* TOMBOL SLIDE */
+.slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(4, 19, 46, 0.8);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.slide-prev {
+    left: 18px;
+}
+
+.slide-next {
+    right: 18px;
+}
+
+/* TITIK SLIDE */
+.slide-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+}
+
+.slide-dots button {
+    width: 11px;
+    height: 11px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.slide-dots button.active {
+    background: #ffc02e;
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+}
+
+@media(max-width: 600px) {
+    .hero-slider {
+        height: 600px;
+    }
+
+    .hero-content {
+        padding: 150px 8% 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .menu a {
+        font-size: 11px;
+    }
+}
+/* =====================================
+   INFORMASI HOTEL
+===================================== */
+
+.info {
+    background: white;
+    width: 82%;
+    margin: -25px auto 35px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+    text-align: center;
+}
+
+.info h2 {
+    color: #092b5c;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.info p {
+    color: #64748b;
+}
+
+/* =====================================
+   PILIHAN KAMAR
+===================================== */
+
+.section {
+    padding: 35px 8%;
+}
+
+.judul {
+    text-align: center;
+    font-size: 30px;
+    color: #092b5c;
+    margin-bottom: 10px;
+}
+
+.subjudul {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.room-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,.10);
+    transition: .3s;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+}
+
+.room-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.room-content {
+    padding: 18px;
+}
+
+.room-content h3 {
+    color: #092b5c;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.room-content p {
+    color: #64748b;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.harga {
+    color: #0752a0;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.tombol-pesan {
+    display: inline-block;
+    background: #092b5c;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tombol-pesan:hover {
+    background: #0752a0;
+}
+
+/* =====================================
+   FASILITAS KAMAR BERBENTUK IKON
+===================================== */
+
+.fasilitas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.fasilitas span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e8f1ff;
+    color: #0752a0;
+    font-size: 19px;
+}
+
+/* =====================================
+   FORM PEMESANAN
+===================================== */
+
+.booking {
+    margin: 20px 2%;
+    background: #092b5c;
+    border-radius: 13px;
+    padding: 30px;
+    color: white;
+}
+
+.booking .judul,
+.booking .subjudul {
+    color: white;
+}
+
+.booking-form {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.booking-form button {
+    background: #ffc02e;
+    color: #061d3d;
+    border: none;
+    border-radius: 7px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.booking-form button:hover {
+    background: #e9a900;
+}
+
+/* =====================================
+   TABEL DAFTAR PESANAN
+===================================== */
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #092b5c;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* =====================================
+   LOGIN ADMIN DAN FORM LAINNYA
+===================================== */
+
+.form-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    color: #17233c;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.3);
+    text-align: center;
+}
+
+.form-container h2 {
+    color: #061a3a;
+    margin-bottom: 20px;
+}
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    text-align: left;
+}
+
+.form-login label {
+    font-weight: bold;
+    color: #17233c;
+}
+
+.form-login input,
+.form-login select,
+.form-login textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.form-login input:focus {
+    outline: none;
+    border-color: #0752a0;
+}
+
+.form-login button {
+    width: 100%;
+    padding: 12px;
+    background: #0752a0;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-login button:hover {
+    background: #0b6bd3;
+}
+
+.form-container > a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #0752a0;
+    text-decoration: none;
+}
+
+.form-container .error {
+    color: red;
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   DASHBOARD ADMIN
+===================================== */
+
+#admin-page {
+    background: #f1f5fb;
+    color: #17233c;
+    font-family: Arial, sans-serif;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: #061a3a;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0 30px;
+}
+
+.admin-brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: #0875dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.admin-brand h2 {
+    font-size: 17px;
+    margin: 0;
+    color: white;
+}
+
+.admin-brand small {
+    color: #a9bddb;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.sidebar-label {
+    color: #8299bb;
+    font-size: 11px;
+    margin: 15px 10px;
+    letter-spacing: 1px;
+}
+
+.admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-menu a,
+.sidebar-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 8px;
+    color: #dce7f7;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.admin-menu a span {
+    width: 22px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.admin-menu a:hover,
+.admin-menu a.active {
+    background: #0752a0;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+    border-top: 1px solid #294264;
+}
+
+.sidebar-bottom a:hover {
+    background: #12315c;
+}
+
+.sidebar-bottom .logout-link {
+    color: #ffaaaa;
+}
+
+/* KONTEN DASHBOARD */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-topbar h1 {
+    margin-bottom: 6px;
+    color: #061a3a;
+    font-size: 27px;
+}
+
+.admin-topbar p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.admin-profile strong,
+.admin-profile small {
+    display: block;
+}
+
+.admin-profile small {
+    color: #718096;
+    margin-top: 4px;
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0752a0;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* PANEL SELAMAT DATANG */
+
+.welcome-panel {
+    background: linear-gradient(120deg, #061a3a, #0752a0);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.welcome-panel h2 {
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.welcome-panel p {
+    color: #d5e5fa;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    font-size: 55px;
+    margin-left: 15px;
+}
+
+/* STATISTIK ADMIN */
+
+.section-heading {
+    color: #061a3a;
+    font-size: 19px;
+    margin: 25px 0 17px;
+}
+
+.admin-statistics,
+.admin-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    min-width: 0;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.stat-icon.blue {
+    background: #e0edff;
+    color: #0752a0;
+}
+
+.stat-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.stat-icon.orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.stat-icon.purple {
+    background: #f0e7ff;
+    color: #7e22ce;
+}
+
+.stat-card p {
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: #718096;
+}
+
+.stat-card h2 {
+    font-size: 23px;
+    color: #061a3a;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.stat-card .payment-number {
+    font-size: 17px;
+}
+
+/* MENU PINTAS ADMIN */
+
+.shortcut-card {
+    display: block;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    color: #17233c;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    transition: .2s;
+}
+
+.shortcut-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.12);
+}
+
+.shortcut-card span {
+    font-size: 30px;
+}
+
+.shortcut-card h3 {
+    margin: 13px 0 8px;
+    color: #061a3a;
+    font-size: 16px;
+}
+
+.shortcut-card p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.shortcut-card strong {
+    display: block;
+    color: #0752a0;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.admin-footer {
+    margin-top: 35px;
+    padding: 18px 0;
+    border-top: 1px solid #dce4ef;
+    color: #8290a3;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =====================================
+   FOOTER WEBSITE
+===================================== */
+
+footer {
+    background: #04132e;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 35px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+    .admin-statistics,
+    .admin-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .info {
+        width: 92%;
+        gap: 10px;
+    }
+
+    .info h2 {
+        font-size: 19px;
+    }
+
+    .info p {
+        font-size: 12px;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .admin-wrapper {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .admin-main {
+        padding: 18px;
+    }
+
+    .admin-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-panel {
+        padding: 20px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .admin-statistics,
+    .admin-shortcuts {
+        grid-template-columns: 1fr;
+    }
+}
